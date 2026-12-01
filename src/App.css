@@ -201,3 +201,27 @@
 .punch-item.redeemed .punch-stamp {
   animation: stampPop 0.35s ease-out;
 }
+/* Hurtigmaler */
+.template-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-bottom: 1rem;
+}
+
+.template-chip {
+  border: 1px solid rgba(217, 146, 76, 0.4);
+  background: rgba(217, 146, 76, 0.1);
+  color: inherit;
+  border-radius: 999px;
+  padding: 0.4rem 0.85rem;
+  font-size: 0.88rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: transform 0.12s ease, background 0.15s ease;
+}
+
+.template-chip:hover {
+  background: rgba(217, 146, 76, 0.22);
+  transform: translateY(-1px);
+}

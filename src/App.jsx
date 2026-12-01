@@ -13,7 +13,7 @@ const TEXT = {
     heroTitle: 'Gi bort tid, ikke bare ting.',
     heroSub:
       'Lag et personlig, digitalt klippekort på 1 minutt. Send lenken som gave – mottakeren trenger verken app eller innlogging.',
-    heroCta: 'Lag ditt første kort gratis',
+    heroCta: 'Lag ditt kort',
     heroLogin: 'Jeg har allerede konto',
     demoTitle: 'Gave til deg',
     demoFromTo: 'Til kjæresten · Fra kjæresten ',
@@ -36,6 +36,27 @@ const TEXT = {
     switchToLogin: 'Har du konto? Logg inn',
     logout: 'Logg ut',
     createCard: 'Lag nytt kort',
+    templatesLabel: 'Hurtigmaler (valgfritt)',
+    templates: [
+      {
+        name: '❤️ Kjæreste',
+        title: 'Tid sammen',
+        theme: 'cream',
+        punches: ['Middag etter ditt valg', '15 min massasje', 'Kaffe på senga', 'Filmkveld – du velger'],
+      },
+      {
+        name: '🌿 Foreldre',
+        title: 'Hjelp & hygge',
+        theme: 'sage',
+        punches: ['Hjemmelaget middag', '2 timer praktisk hjelp', 'Kaffe og kake-besøk'],
+      },
+      {
+        name: '✨ Bursdag',
+        title: 'Gratulerer med dagen!',
+        theme: 'midnight',
+        punches: ['Lunsj på min regning', 'Frikveld / barnevakt', 'Valgfri aktivitet sammen'],
+      },
+    ],
     cardTitle: 'Tittel på kortet',
     sender: 'Fra',
     recipient: 'Til',
@@ -101,6 +122,27 @@ const TEXT = {
     switchToLogin: 'Have an account? Sign in',
     logout: 'Sign out',
     createCard: 'Create new card',
+    templatesLabel: 'Quick templates (optional)',
+    templates: [
+      {
+        name: '❤️ Partner',
+        title: 'Quality Time',
+        theme: 'cream',
+        punches: ['Dinner of your choice', '15 min massage', 'Coffee in bed', 'Movie night — your pick'],
+      },
+      {
+        name: '🌿 Parents',
+        title: 'Help & Treats',
+        theme: 'sage',
+        punches: ['Home-cooked dinner', '2 hours of practical help', 'Coffee & cake visit'],
+      },
+      {
+        name: '✨ Birthday',
+        title: 'Happy Birthday!',
+        theme: 'midnight',
+        punches: ['Lunch on me', 'Evening off / babysitting', 'Activity of your choice'],
+      },
+    ],
     cardTitle: 'Card title',
     sender: 'From',
     recipient: 'To',
@@ -492,6 +534,11 @@ function AdminApp({ t }) {
     loadCards()
   }
 
+  const applyTemplate = (tpl) => {
+    setTitle(tpl.title)
+    setTheme(tpl.theme)
+    setPunches(tpl.punches.map((label) => ({ label, pin: randomPin() })))
+  }
   const copyCardLink = (id) => {
     const url = `${window.location.origin}/?card=${id}`
     navigator.clipboard.writeText(url)
@@ -677,6 +724,19 @@ function AdminApp({ t }) {
         </div>
 
         <form onSubmit={handleCreateCard}>
+          <label>{t.templatesLabel}</label>
+          <div className="template-row">
+            {t.templates.map((tpl, idx) => (
+              <button
+                type="button"
+                key={idx}
+                className="template-chip"
+                onClick={() => applyTemplate(tpl)}
+              >
+                {tpl.name}
+              </button>
+            ))}
+          </div>
           <label>{t.cardTitle}</label>
           <input
             value={title}
