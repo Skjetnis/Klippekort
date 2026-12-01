@@ -68,6 +68,8 @@ const TEXT = {
     noCards: 'Du har ikke laget noen kort ennå.',
     copyLink: 'Kopier lenke',
     copied: 'Kopiert!',
+    shareCard: 'Del kort',
+    shareText: (title, recipient) => `Hei ${recipient}! Du har fått et digitalt klippekort: «${title}».`,
     showPins: 'Vis PIN-koder',
     hidePins: 'Skjul PIN-koder',
     openCard: 'Åpne kort',
@@ -157,6 +159,8 @@ const TEXT = {
     noCards: 'You have not created any cards yet.',
     copyLink: 'Copy link',
     copied: 'Copied!',
+    shareCard: 'Share card',
+    shareText: (title, recipient) => `Hi ${recipient}! You received a digital punch card: "${title}".`,
     showPins: 'Show PINs',
     hidePins: 'Hide PINs',
     openCard: 'Open card',
@@ -554,11 +558,28 @@ function AdminApp({ t }) {
     }
     setCards((prev) => prev.filter((c) => c.id !== card.id))
   }
-  const copyCardLink = (id) => {
+ const copyCardLink = (id) => {
     const url = `${window.location.origin}/?card=${id}`
     navigator.clipboard.writeText(url)
     setCopiedId(id)
     setTimeout(() => setCopiedId(null), 2000)
+  }
+
+  const shareCard = async (card) => {
+    const url = `${window.location.origin}/?card=${card.id}`
+    if (navigator.share) {
+      try {
+        await navigator.share({
+          title: card.title,
+          text: t.shareText(card.title, card.recipient),
+          url,
+        })
+        return
+      } catch (err) {
+        if (err.name === 'AbortError') return
+      }
+    }
+    copyCardLink(card.id)
   }
   const printQrCard = (card) => {
     const svgEl = document.getElementById(`qr-${card.id}`)
@@ -859,11 +880,15 @@ function AdminApp({ t }) {
                   {t.fromTo(c.sender, c.recipient)}
                 </div>
                 <div className="row" style={{ flexWrap: 'wrap' }}>
-                  <button
+                 <button
                     className="btn-primary btn-small"
-                    onClick={() => copyCardLink(c.id)}
+                    onClick={() => shareCard(c)}
                   >
-                    {copiedId === c.id ? t.copied : t.copyLink}
+                    {copiedId === c.id
+                      ? t.copied
+                      : navigator.share
+                        ? t.shareCard
+                        : t.copyLink}
                   </button>
                   <button
                     className="btn-secondary btn-small"
