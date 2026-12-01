@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react'
 import { supabase } from './supabaseClient'
 import { QRCodeSVG } from 'qrcode.react'
+import confetti from 'canvas-confetti'
 
 const TEXT = {
   no: {
@@ -257,10 +258,16 @@ function PublicCardView({ cardId, t }) {
       return
     }
 
-    if (data.success) {
+  if (data.success) {
       setActivePunch(null)
       setPinInput('')
       setRedeemSuccess(true)
+      confetti({
+        particleCount: 70,
+        spread: 65,
+        origin: { y: 0.65 },
+        colors: ['#f2b872', '#d9924c', '#166534', '#fffdf8'],
+      })
       loadCard()
     } else if (data.error === 'invalid_pin') {
       setError(t.errInvalidPin(data.attempts_left))

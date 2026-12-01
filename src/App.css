@@ -182,3 +182,22 @@
     border-right-color: var(--border);
   }
 }
+/* Stempel-animasjon ved innløsning */
+@keyframes stampPop {
+  0% {
+    transform: scale(1.6);
+    opacity: 0;
+  }
+  70% {
+    transform: scale(0.9);
+    opacity: 1;
+  }
+  100% {
+    transform: scale(1);
+    opacity: 1;
+  }
+}
+
+.punch-item.redeemed .punch-stamp {
+  animation: stampPop 0.35s ease-out;
+}
