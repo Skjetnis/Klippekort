@@ -592,9 +592,14 @@ function AdminApp({ t }) {
 
           <div className="panel" style={{ marginTop: '1rem' }}>
             <h3 style={{ marginTop: 0 }}>{t.howItWorks}</h3>
-            <p>{t.step1}</p>
-            <p>{t.step2}</p>
-            <p style={{ marginBottom: 0 }}>{t.step3}</p>
+            <div className="steps-list">
+              {[t.step1, t.step2, t.step3].map((step, i) => (
+                <div className="step-row" key={i}>
+                  <span className="step-num">{i + 1}</span>
+                  <span>{step.replace(/^\d+\.\s*/, '')}</span>
+                </div>
+              ))}
+            </div>
           </div>
         </>
       )
