@@ -74,6 +74,9 @@ const TEXT = {
     showQr: 'QR-kode',
     hideQr: 'Skjul QR',
     printQr: 'Skriv ut QR',
+    deleteCard: 'Slett',
+    confirmDelete: (title) => `Er du sikker på at du vil slette «${title}»? Dette kan ikke angres.`,
+    errDelete: 'Kunne ikke slette kortet. Sjekk tilganger i Supabase.',
     scanToOpen: 'Skann QR-koden med mobilen for å åpne kortet ditt',
     redeem: 'Løs inn',
     redeemed: 'Brukt',
@@ -160,6 +163,9 @@ const TEXT = {
     showQr: 'QR code',
     hideQr: 'Hide QR',
     printQr: 'Print QR',
+    deleteCard: 'Delete',
+    confirmDelete: (title) => `Are you sure you want to delete "${title}"? This cannot be undone.`,
+    errDelete: 'Could not delete the card. Check Supabase permissions.',
     scanToOpen: 'Scan the QR code with your phone to open your card',
     redeem: 'Redeem',
     redeemed: 'Used',
@@ -539,6 +545,15 @@ function AdminApp({ t }) {
     setTheme(tpl.theme)
     setPunches(tpl.punches.map((label) => ({ label, pin: randomPin() })))
   }
+  const deleteCard = async (card) => {
+    if (!window.confirm(t.confirmDelete(card.title))) return
+    const { error } = await supabase.from('cards').delete().eq('id', card.id)
+    if (error) {
+      alert(t.errDelete)
+      return
+    }
+    setCards((prev) => prev.filter((c) => c.id !== card.id))
+  }
   const copyCardLink = (id) => {
     const url = `${window.location.origin}/?card=${id}`
     navigator.clipboard.writeText(url)
@@ -876,6 +891,13 @@ function AdminApp({ t }) {
                     }
                   >
                     {openQr[c.id] ? t.hideQr : t.showQr}
+                  </button>
+                  <button
+                    className="btn-secondary btn-small"
+                    style={{ color: '#b91c1c' }}
+                    onClick={() => deleteCard(c)}
+                  >
+                    {t.deleteCard}
                   </button>
                 </div>
 
